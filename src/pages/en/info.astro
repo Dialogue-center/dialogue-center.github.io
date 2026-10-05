@@ -1,0 +1,83 @@
+---
+import Link from "@/components/Link.astro";
+import Layout from "@/layouts/Layout.astro";
+import "@/styles/global.css";
+---
+
+<Layout title="Info | Dialogue Centre">
+  <section class="flex flex-col items-center gap-4 mb-12 mx-4">
+    <div class="w-fit flex flex-col gap-6 md:max-w-1/2 md:mx-2">
+
+      <h2 class="font-bold text-4xl mt-8 text-gray-800 dark:text-white">
+        Info
+      </h2>
+
+      <h3 class="font-semibold text-2xl mt-6 border-l-4 border-blue-500 pl-4 text-gray-800 dark:text-gray-200">
+        Glossary
+      </h3>
+      <ul class="list-disc list-inside space-y-2 pl-4 text-gray-700 dark:text-gray-300">
+        <li><strong>Hosting</strong> – rented space on a computer where our e-mails live.</li>
+        <li><strong>Website</strong> – the pages you are looking at; ours live on <Link href="https://pages.github.com/" text="GitHub Pages"/> for free.</li>
+        <li><strong>Domain</strong> – the address (e.g. dialoguecentre.sk) that points to our website.</li>
+        <li><strong>Cloud</strong> – large online storage for photos and videos; we use Google Cloud.</li>
+      </ul>
+
+      <h2 class="font-semibold text-2xl mt-6 border-l-4 border-blue-200 pl-4 text-gray-800 dark:text-gray-200">
+        How does it all fit together?
+      </h2>
+      <p class="text-gray-400 dark:text-gray-300 leading-relaxed">
+        We “registered” the domain dialoguecentre.sk through <Link href="https://www.webhouse.sk/sk/uvod/" text="WebHouse"/> – it is as if we bought an address.
+        That address points to our website, which physically lives on
+        <Link href="https://pages.github.com/" text="GitHub Pages"/> (completely free).
+        E-mails need their own space, so we have a small hosting plan at WebHouse (0.5 GB, enough for mail).
+        Photos and videos would not fit there, so we store them in <Link href="https://storage.cloud.google.com/dialogue-center/" text="Google Cloud"/>, where we have as much space as we want but only pay for what we use – so far just a few cents.
+      </p>
+
+      <h3 class="font-semibold text-2xl mt-6 border-l-4 border-emerald-500 pl-4 text-gray-800 dark:text-gray-200">
+        Hosting
+      </h3>
+      <ul class="list-disc list-inside space-y-2 pl-4 text-gray-700 dark:text-gray-300">
+        <li>
+          <strong>WebHouse</strong> – e-mail hosting with 0.5 GB of space.
+          <ul class="list-disc list-inside ml-4 mt-1 text-sm">
+            <li>
+                <Link href="https://setup.sk/hosting-email" text="Mailbox settings"/> - here you can change, delete and create mailboxes, e.g. <i>michaela.hulukova@dialoguecentre.eu</i>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Google Cloud</strong> – unlimited storage for photos and videos; we only pay for the space we use.
+        </li>
+      </ul>
+
+      <h3 class="font-semibold text-2xl mt-6 border-l-4 border-emerald-500 pl-4 text-gray-800 dark:text-gray-200">
+        Domain
+      </h3>
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        The domain dialoguecentre.sk is registered through <Link href="https://www.webhouse.sk/sk/uvod/" text="WebHouse"/>. It is a separate service – if we cancelled the hosting, the domain would stay ours, and vice versa.
+      </p>
+
+      <h3 class="font-semibold text-2xl mt-6 border-l-4 border-emerald-500 pl-4 text-gray-800 dark:text-gray-200">
+        Website
+      </h3>
+      <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+        Hosted on <Link href="https://pages.github.com/" text="GitHub Pages"/> – what matters for us is that it's free.
+      </p>
+
+      <h3 class="font-semibold text-2xl mt-6 border-l-4 border-blue-500 pl-4 text-gray-800 dark:text-gray-200">
+        Cost breakdown
+      </h3>
+      <ul class="list-disc list-inside space-y-2 pl-4 text-gray-700 dark:text-gray-300">
+        <li>WebHouse domain: €10 / year ≈ €0.83 / month</li>
+        <li>WebHouse e-mail hosting: €1.10 / month</li>
+        <li>Google Cloud: &lt; €1 / month</li>
+        <li>Website (GitHub Pages): free</li>
+      </ul>
+
+      <p class="mt-6 text-2xl font-bold text-gray-800 dark:text-white">
+        TOTAL MONTHLY COST: ~€2.93
+      </p>
+
+    </div>
+  </section>
+</Layout>

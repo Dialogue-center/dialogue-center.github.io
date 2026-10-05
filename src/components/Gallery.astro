@@ -1,18 +1,19 @@
 ---
-const {source , count} = Astro.props;
-let source_files = [];
-
-for (let counter = 1; counter < count+1; counter++){
-    source_files.push(`${source}/${counter}.jpg`)
+interface Props {
+  source?: string;
+  count?: number;
 }
+
+const { source, count = 0 } = Astro.props;
+
+// Gallery images are stored as <source>/1.jpg, <source>/2.jpg, ...
+const sourceFiles = Array.from({ length: count }, (_, i) => `${source}/${i + 1}.jpg`);
 ---
 
 <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-    {source_files.map(
-    (source_file) => (
-    <a href={source_file}>
-        <img class="h-[200px] max-w-[200px] object-cover rounded-lg hover:scale-200 transition duration-150 ease-in-out" src={source_file} />
+  {sourceFiles.map((sourceFile) => (
+    <a href={sourceFile}>
+      <img class="h-[200px] max-w-[200px] object-cover rounded-lg hover:scale-200 transition duration-150 ease-in-out" src={sourceFile} />
     </a>
-    )
-    )}
+  ))}
 </div>

@@ -1,0 +1,73 @@
+---
+import Gallery from "@/components/Gallery.astro";
+import Layout from "@/layouts/Layout.astro";
+import "@/styles/global.css";
+
+---
+
+
+<Layout title="Dialogue center">
+  <section class="flex flex-col items-center gap-4 mb-8 md:max-w-1/2 md:mx-auto">
+      <div class="max-w-prose flex flex-col gap-5 mx-4 md:mx-auto text-gray-700">
+        <h2 class="text-3xl mt-8 font-semibold text-gray-800">
+          Agents of Coexistence
+        </h2>
+
+        <h3 class="flex flex-col gap-1 italic text-gray-400 text-sm">
+        <span>Project period: June 2023 – December 2025</span>
+        <span>Project team: Dialogue Centre - Michaela Kováčik Huľuková, City of Banská Bystrica / Department of Participation and Innovation in Open Governance - Soňa Kariková</span>
+        <span>Project partners: Municipalities - Aarhus (Denmark), Breda (Netherlands), Quart de Poblet (Spain), Gdansk (Poland), Budaörs (Hungary), Kekava (Latvia), Iasi Metropolitan Area (Romania)</span>
+        <span>Funding: URBACT IV programme (European Regional Development Fund), City of Banská Bystrica</span>
+      </h3>
+
+        <p>
+
+          <p><strong>The Agents of Coexistence project</strong> is part of the European <em>URBACT IV</em> network, which brings together 9 cities from different countries.</p>
+<p>The project aims to introduce and strengthen democratic innovation focused on developing open and participatory local governance.</p>
+<p>
+  In cooperation with the City of Banská Bystrica's Department of Participation and Innovation in Open Governance, <strong>Dialogue Centre</strong> is involved in:
+</p>
+<ul>
+  <li>facilitating the local group of residents who co-create the <em>Agents of Coexistence Action Plan</em>;</li>
+  <li>co-delivering selected activities of this plan:
+    <ul>
+      <li>participatory drafting of the statute of the <em>Open Governance Council of the City of Banská Bystrica</em>;</li>
+      <li>a series of workshops <em> <a
+            href="/en/projects/polarization_workshops"
+            class="font-medium text-blue-600 dark:text-blue-500 hover:underline"
+            >“How to Work Strategically with Polarisation”</a
+          ></em>.</li>
+    </ul> 
+  </li>
+</ul>
+    <div class="self-start">
+      <h2 class="text-3xl mt-8 ">Relevant links</h2>
+      <h2 class="mb-2 text-lg font-semibold text-gray-900 dark:text-white"></h2>
+      <ul
+        class="max-w-md space-y-1 text-gray-500 list-disc list-inside dark:text-gray-400"
+      >
+        <li>
+          <a
+            href="https://urbact.eu/networks/agents-co-existence"
+            class="font-medium text-blue-600 dark:text-blue-500 hover:underline"
+            >Agents of Co-Existence - URBACT programme</a
+          >
+        </li>
+        <li>
+          <a
+            href="https://www.banskabystrica.sk/samosprava/otvorena-samosprava-ogp-local/agenti-koexistencie/"
+            class="font-medium text-blue-600 dark:text-blue-500 hover:underline"
+            >Agents of Coexistence - Banská Bystrica</a
+          >
+        </li>
+      </ul>
+    </div>
+
+
+
+        <h2 class="text-3xl mt-8 self-start">Gallery</h2>
+    <div class="self-stretch">
+        <Gallery source="https://storage.googleapis.com/dialogue-center/fotky%20agenti_%20/gallery-chosen"    count={9}/>
+    </div>
+  </section> <!-- CLOSING TAG FOR THE MAIN SECTION -->
+</Layout>

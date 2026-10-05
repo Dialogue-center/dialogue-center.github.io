@@ -1,0 +1,123 @@
+---
+import Gallery from "@/components/Gallery.astro";
+import Layout from "@/layouts/Layout.astro";
+import "@/styles/global.css";
+import Link from "@/components/Link.astro";
+---
+
+<Layout title="Agents of Coexistence - Workshops | Dialogue Centre">
+  <section
+    class="flex flex-col items-center gap-4 mb-8 md:max-w-1/2 md:mx-auto"
+  >
+    <div class="w-fit flex flex-col gap-5 md:mx-2">
+      <h2 class="font-semibold text-3xl mt-8">
+        Workshops “How to Work Strategically with Polarisation”
+
+      </h2>
+      <p>
+  Slovakia – like many other countries – faces growing polarisation in public discourse, in politics and often in everyday life as well. This poses serious risks to democratic institutions, social cohesion and effective governance at all levels.
+</p>
+<div class="mt-8 mb-0 not-prose">
+  <h3 class="text-2xl font-bold mb-3 text-slate-800">Our methodology</h3>
+  <p class="mb-4">
+    We run the workshops according to the methodology of polarisation expert
+    <strong class="text-blue-600 ">Bart Brandsma</strong>. Our team was trained
+    by him personally, and Dialogue Centre is an official partner of
+    <em class="font-semibold">Inside Polarisation</em>.
+  </p>
+  <p class="mb-4">
+    Their aim is to teach participants to recognise the dynamics of polarisation,
+    understand its mechanisms and acquire practical tools for working with it
+    strategically. We focus on developing the skills, attitudes and values that
+    strengthen dialogue, support social cohesion and protect the democratic
+    environment.
+  </p>
+  <p class="mb-4">
+    The workshops are designed for professionals from diplomacy, the public sector, NGOs and politics, as well as for anyone who is or wants to be involved in building social cohesion. Participants play a key role in depolarisation and can inspire others by their example.
+  </p>
+  <p class="mb-6">
+    We organised the pilot series of workshops in cooperation with the Department of Participation and Innovation of the Banská Bystrica City Office as part of the <a href="/en/projects/agents" class="text-blue-600 underline font-semibold">Agents of Coexistence</a> project, which belongs to the URBACT IV programme focused on innovation in public governance.
+  </p>
+ 
+  <p>If you are interested in a workshop, contact us at
+  <a href="mailto:dialog@dialoguecentre.eu" class="text-blue-600 underline">dialog@dialoguecentre.eu</a>.
+  </p>
+
+
+
+    <h2 class="text-3xl mt-8 self-start">Relevant links</h2>
+    <div class="md:mx-2 self-start">
+      <ul
+        class="max-w-md space-y-1 text-gray-500 list-disc list-inside dark:text-gray-400"
+      >
+        <li>
+          <a
+            href="https://www.banskabystrica.sk/samosprava/otvorena-samosprava-ogp-local/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-blue-600 dark:text-blue-500 hover:underline"
+          >
+            Open Government Initiative Banská Bystrica (OGP Local)
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://urbact.eu/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-blue-600 dark:text-blue-500 hover:underline"
+          >
+            URBACT IV programme
+          </a>
+        </li>
+        <li>
+          <a
+            href="/en/projects/agents"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-blue-600 dark:text-blue-500 hover:underline"
+          >
+            Agents of Coexistence
+          </a>
+        </li>
+        <li>
+          <a
+            href="/en/events/2-dostava-sa-ti-online-polarizacia-pod-kozu-verejny-dialog-9"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-blue-600 dark:text-blue-500 hover:underline"
+          >
+            Public dialogue with Bart Brandsma
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <h2 class="text-3xl mt-8 self-start">Podcasts</h2>
+    <div class="w-full max-w-3xl space-y-8">
+
+      <article class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-gray-900 dark:text-white">
+            How to Work with Participation in Polarization
+          </h3>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">
+          An interview with Dutch philosopher Bart Brandsma, who analyses and works with "us vs. them" thinking. In a 40-minute conversation with our correspondent Soňa Kariková, we discussed how to reach people "in the middle" and how to effectively address polarisation and radicalisation in society.
+          </p>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">
+        Available as a podcast in the <Link href="/en/podcasts" text="Podcasts"/> section.
+        </p>
+        </div>
+
+      </article>
+    </div>
+
+    <h2 class="text-3xl mt-8 self-start">Gallery</h2>
+    <div class="self-stretch">
+      <Gallery
+        source="https://storage.googleapis.com/dialogue-center/polarization_workshops"
+        count={10}
+      />
+    </div>
+  </section>
+</Layout>

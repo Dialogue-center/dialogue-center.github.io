@@ -1,16 +1,8 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
-
-
-
-
 @custom-variant dark (&:is(.dark *));
 
-
-* {
-  border: 1px dashed bonewhite;
-}
 @theme {
   --color-blue-50: oklch(97.000% 0.4236 265.940);
   --color-blue-100: oklch(94.000% 0.4105 265.940);

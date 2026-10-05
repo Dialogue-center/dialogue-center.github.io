@@ -1,0 +1,36 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import "@/styles/global.css";
+
+import Hero from "@/components/Hero.astro";
+import Devider from "@/components/Devider.astro";
+import AboutUs from "@/components/AboutUs.astro";
+import Events from "@/components/Events.astro";
+import Statistics from "@/components/Statistics.astro";
+import Carousel from "@/components/Carousel.astro";
+import News from "@/components/News.astro";
+import { getEvents, getFutureEvents } from "@/utils/events";
+import { getLang, useTranslations } from "@/i18n/utils";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+// Upcoming events are shown at the top of the page; otherwise the
+// "no events planned" notice is shown at the bottom.
+const hasFutureEvents = getFutureEvents(await getEvents(lang)).length > 0;
+---
+
+<Layout title="Dialogue Centre">
+  {hasFutureEvents && <Events />}
+  <Hero />
+  <News />
+  <Devider />
+  <AboutUs
+    title={t("home.aboutTitle")}
+    text={t("home.aboutText")}
+  />
+  <Statistics />
+  <Carousel />
+  <Devider />
+  {!hasFutureEvents && <Events />}
+</Layout>

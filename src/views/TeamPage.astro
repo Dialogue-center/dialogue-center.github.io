@@ -1,0 +1,60 @@
+---
+import TeamMemberCard from "@/components/TeamMemberCard.astro";
+import Layout from "@/layouts/Layout.astro";
+import "@/styles/global.css";
+
+import { getLang, useTranslations } from "@/i18n/utils";
+
+const t = useTranslations(getLang(Astro.currentLocale));
+---
+<Layout title="Dialogue center">
+  <section class="team flex flex-col gap-15 mt-5 mb-5">
+    <TeamMemberCard
+      name="Michaela Kováčik Huľuková"
+      photo="https://storage.googleapis.com/dialogue-center/team-members/miska_h.jpg"
+      responsibilities={t("team.bio.miska")}
+      email="michaela.hulukova@gmail.com"
+    />
+    <TeamMemberCard
+      name="Gabriel Karika, st."
+      photo="https://storage.googleapis.com/dialogue-center/team-members/gabrielKarika.jpeg"
+      responsibilities={t("team.bio.gabriel")}
+      email="gkarika0@gmail.com"
+    />
+
+    <TeamMemberCard
+    name="Michaela Beran Sladkayová"
+    photo="https://storage.googleapis.com/dialogue-center/team-members/Sladkayov%C3%A1.jpeg"
+    responsibilities={t("team.bio.miska2")}
+    email="michaela.sladkayova@gmail.com"
+    />
+    <TeamMemberCard
+      name="Tomáš Hudák"
+      photo="https://storage.googleapis.com/dialogue-center/team-members/TomasHudak.jpeg"
+      responsibilities={t("team.bio.tomas")}
+      email="hudak.tomas@icloud.com"
+    />
+        <TeamMemberCard
+      name="Lucia Helmeciova"
+      photo="https://storage.googleapis.com/dialogue-center/team-members/LucHel.jpeg"
+      responsibilities={t("team.bio.lucka")}
+      email=""
+    />
+
+  </section>
+   <h2 class="text-4xl font-bold gap-15 mt-5 ml-130">{t("team.collaborators")}</h2>
+    <TeamMemberCard
+    name="Soňa Kariková"
+    photo="https://storage.googleapis.com/dialogue-center/team-members/sonicka.jpg"
+    responsibilities={t("team.bio.sonicka")}
+    email="person1@email.com"
+
+    />
+ {/*  <TeamMemberCard
+    name="Bart Brandsma"
+    photo="https://storage.googleapis.com/dialogue-center/team-members/person2.jpg"
+    email="person2@email.com"
+  /> */}
+</Layout>
+
+

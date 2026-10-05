@@ -1,17 +1,16 @@
 ---
 import Gallery from '@/components/Gallery.astro';
-import type { CollectionEntry } from 'astro:content';
+import type { Event } from '@/content.config';
+import { getLang, localizePath, useTranslations } from '@/i18n/utils';
 
+type Props = Event;
 
-type Props = CollectionEntry<'events'>['data'];
+const { title, publish_date, project, project_link, edition, gallery, count_gallery } = Astro.props;
 
-const { title, publish_date, description, project, project_link ,edition, gallery, count_gallery} = Astro.props;
-
-const year = publish_date.split('.')[2]
-
-
-const project_route = "/projects/" + project_link
-// TODO: add dictonary for linking project names to project routes
+const year = publish_date.split(".")[2];
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const project_route = localizePath(`/projects/${project_link}`, lang);
 ---
 <section class="md:max-w-1/2 md:mx-auto my-5 mx-2 flex flex-col gap-2">
     <h1 class="text-5xl font-bold">{title}</h1>
@@ -28,9 +27,9 @@ const project_route = "/projects/" + project_link
       <slot />
     </p>
     
-    {gallery && <h2 class="text-3xl mt-8 self-start">Galéria</h2>}
+    {gallery && <h2 class="text-3xl mt-8 self-start">{t("events.gallery")}</h2>}
 
     <div class="self-stretch">
-        <Gallery source= {gallery} count={count_gallery}/>
+        <Gallery source={gallery} count={count_gallery} />
     </div>
 </section>

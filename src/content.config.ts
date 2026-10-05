@@ -1,34 +1,34 @@
 import { defineCollection, z } from 'astro:content';
-import { glob, file } from 'astro/loaders'; // Not available with legacy API
+import { glob } from 'astro/loaders';
 
 const event = z.object({
-    title: z.string(),
-    publish_date: z.string(), 
-    description: z.string(),
-    project: z.string(),
-    project_link: z.string(),
-    edition: z.number().optional(),
-    type: z.string(),
-    gallery: z.string().optional(),
-    count_gallery: z.number().optional()
-  })
+  title: z.string(),
+  publish_date: z.string(),
+  description: z.string(),
+  project: z.string(),
+  project_link: z.string(),
+  edition: z.number().optional(),
+  type: z.string(),
+  gallery: z.string().optional(),
+  count_gallery: z.number().optional(),
+  fb_link: z.string().optional(),
+  registration_link: z.string().optional(),
+});
 
 export type Event = z.infer<typeof event>;
 
+// Slovak articles are `<name>.md`; their English translations sit next to
+// them as `<name>.en.md` with the same `slug`.
+const base = "src/content/events/";
+
 const events = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "src/content/events/" }),
-  schema: z.object({
-    title: z.string(),
-    publish_date: z.string(), 
-    description: z.string(),
-    project: z.string(),
-    project_link: z.string(),
-    edition: z.number().optional(),
-    type: z.string(),
-    gallery: z.string().optional(),
-    count_gallery: z.number().optional()
-  }),
+  loader: glob({ pattern: ["**/*.md", "!**/*.en.md"], base }),
+  schema: event,
 });
 
+const eventsEn = defineCollection({
+  loader: glob({ pattern: "**/*.en.md", base }),
+  schema: event,
+});
 
-export const collections = { events };
+export const collections = { events, eventsEn };

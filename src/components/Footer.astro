@@ -1,7 +1,12 @@
 ---
 import LogoPanel from "./LogoPanel.astro";
 
-import {email, phoneNumber} from "../content/ProjectInformation.json"
+import { email, phoneNumber } from "../content/ProjectInformation.json";
+import { getLang, useTranslations } from "@/i18n/utils";
+
+const t = useTranslations(getLang(Astro.currentLocale));
+
+const phoneHref = phoneNumber.replace(/\s/g, "");
 ---
 
 <footer class="w-full mt-auto">
@@ -16,12 +21,12 @@ import {email, phoneNumber} from "../content/ProjectInformation.json"
         <!-- Left Column - Contact Info -->
         <div class="space-y-6">
           <h3 class="text-white text-xl font-semibold mb-4 border-l-4 border-emerald-400 pl-3">
-            Kontaktujte nás
+            {t("footer.contactHeading")}
           </h3>
 
           <!-- Email -->
           <a
-            href=`mailto:${email}`
+            href={`mailto:${email}`}
             class="flex items-center group hover:translate-x-1 transition-transform duration-300"
           >
             <div class="bg-white/10 p-2 rounded-lg mr-4 group-hover:bg-emerald-500/20 transition-colors">
@@ -30,16 +35,18 @@ import {email, phoneNumber} from "../content/ProjectInformation.json"
               </svg>
             </div>
             <div>
-              <p class="text-gray-300 text-sm">Napíšte nám na</p>
+              <p class="text-gray-300 text-sm">{t("footer.emailLabel")}</p>
               <p class="text-white font-medium">{email}</p>
             </div>
           </a>
 
           <!-- Phone -->
           <a
-            href="tel:+421908358915"
+            href={`tel:${phoneHref}`}
             class="flex items-center group hover:translate-x-1 transition-transform duration-300"
             id="phone-link"
+            data-phone={phoneHref}
+            data-copied-text={t("footer.phoneCopied")}
           >
             <div class="bg-white/10 p-2 rounded-lg mr-4 group-hover:bg-emerald-500/20 transition-colors">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-emerald-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -47,7 +54,7 @@ import {email, phoneNumber} from "../content/ProjectInformation.json"
               </svg>
             </div>
             <div>
-              <p class="text-gray-300 text-sm">Zavolajte nám na</p>
+              <p class="text-gray-300 text-sm">{t("footer.phoneLabel")}</p>
               <p class="text-white font-medium">{phoneNumber}</p>
             </div>
           </a>
@@ -57,7 +64,7 @@ import {email, phoneNumber} from "../content/ProjectInformation.json"
         <!-- Right Column - Social Media -->
         <div class="space-y-6 items-end">
           <h3 class="text-white text-xl font-semibold mb-4 border-l-4 border-emerald-400 pl-3">
-            Spojte sa s nami
+            {t("footer.socialHeading")}
           </h3>
 
           <!-- Facebook -->
@@ -76,12 +83,12 @@ import {email, phoneNumber} from "../content/ProjectInformation.json"
               </svg>
             </div>
             <div>
-              <p class="text-white font-medium">Sledujte nás na Facebooku</p>
+              <p class="text-white font-medium">{t("footer.facebook")}</p>
               <p class="text-gray-300 text-sm">@UKCEEDialogueCentre</p>
             </div>
           </a>
-          
-                            <!-- Address (Optional) -->
+
+          <!-- Address -->
           <div class="flex items-center mt-6">
             <div class="bg-white/10 p-2 rounded-lg mr-4">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-emerald-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -90,8 +97,8 @@ import {email, phoneNumber} from "../content/ProjectInformation.json"
               </svg>
             </div>
             <div>
-              <p class="text-gray-300 text-sm">Nájdete nás v</p>
-              <p class="text-white font-medium">Banská Bystrica, Slovensko</p>
+              <p class="text-gray-300 text-sm">{t("footer.addressLabel")}</p>
+              <p class="text-white font-medium">{t("footer.address")}</p>
             </div>
           </div>
         </div>
@@ -103,7 +110,7 @@ import {email, phoneNumber} from "../content/ProjectInformation.json"
       <!-- Bottom Section -->
       <div class="flex flex-col md:flex-row justify-between items-center text-white/70 text-sm">
         <div class="mb-4 md:mb-0">
-          <span>Autorské práva © 2024</span>
+          <span>{t("footer.copyright")}</span>
           <span class="font-medium ml-1">DIALOGUE CENTRE, n. o.</span>
         </div>
 
@@ -113,51 +120,42 @@ import {email, phoneNumber} from "../content/ProjectInformation.json"
 </footer>
 
 <script>
-  // Copy to clipboard functionality
-  document.addEventListener('DOMContentLoaded', () => {
-    const phoneLink = document.getElementById('phone-link');
-    if (phoneLink) {
-      phoneLink.addEventListener('click', (e) => {
-        // Only handle the click if it's a desktop device (mobile will use the tel: link)
-        if (window.innerWidth >= 768) {
-          e.preventDefault();
-          const phoneNumber = "+421908358915";
-          navigator.clipboard.writeText(phoneNumber).then(() => {
-            // Create a tooltip instead of an alert
-            const tooltip = document.createElement('div');
-            tooltip.textContent = 'Telefónne číslo skopírované!';
-            tooltip.className = 'fixed bg-emerald-700 text-white py-2 px-4 rounded-lg shadow-lg z-50 text-sm';
-            tooltip.style.transition = 'opacity 0.5s';
-            document.body.appendChild(tooltip);
+  // On desktop, clicking the phone number copies it instead of opening a dialer
+  document.addEventListener("DOMContentLoaded", () => {
+    const phoneLink = document.getElementById("phone-link");
+    if (!phoneLink) return;
 
-            // Position the tooltip near the phone element
-            const rect = phoneLink.getBoundingClientRect();
-            tooltip.style.top = `${rect.bottom + 10}px`;
-            tooltip.style.left = `${rect.left + rect.width/2 - tooltip.offsetWidth/2}px`;
+    phoneLink.addEventListener("click", (e) => {
+      // Mobile devices use the tel: link
+      if (window.innerWidth < 768) return;
 
-            // Remove the tooltip after 2 seconds
-            setTimeout(() => {
-              tooltip.style.opacity = '0';
-              setTimeout(() => {
-                if (document.body.contains(tooltip)) {
-                  document.body.removeChild(tooltip);
-                }
-              }, 500);
-            }, 2000);
-          }).catch(err => {
-            console.error("Chyba pri kopírovaní telefónneho čísla: ", err);
-          });
-        }
-      });
-    }
+      e.preventDefault();
+      const phoneNumber = phoneLink.dataset.phone ?? "";
+      navigator.clipboard
+        .writeText(phoneNumber)
+        .then(() => showTooltip(phoneLink, phoneLink.dataset.copiedText ?? ""))
+        .catch((err) => {
+          console.error("Chyba pri kopírovaní telefónneho čísla: ", err);
+        });
+    });
   });
-</script>
 
-<style>
-  /* Add any additional styles here */
-  @media (max-width: 768px) {
-    .grid {
-      row-gap: 2rem;
-    }
+  function showTooltip(anchor: HTMLElement, text: string) {
+    const tooltip = document.createElement("div");
+    tooltip.textContent = text;
+    tooltip.className = "fixed bg-emerald-700 text-white py-2 px-4 rounded-lg shadow-lg z-50 text-sm";
+    tooltip.style.transition = "opacity 0.5s";
+    document.body.appendChild(tooltip);
+
+    // Position the tooltip just below the anchor, centered
+    const rect = anchor.getBoundingClientRect();
+    tooltip.style.top = `${rect.bottom + 10}px`;
+    tooltip.style.left = `${rect.left + rect.width / 2 - tooltip.offsetWidth / 2}px`;
+
+    // Fade out after 2 seconds, then remove
+    setTimeout(() => {
+      tooltip.style.opacity = "0";
+      setTimeout(() => tooltip.remove(), 500);
+    }, 2000);
   }
-</style>
+</script>

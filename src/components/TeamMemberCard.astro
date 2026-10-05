@@ -1,17 +1,15 @@
 ---
+import { getLang, useTranslations } from "@/i18n/utils";
+
 const { photo, name, responsibilities, email } = Astro.props;
+const t = useTranslations(getLang(Astro.currentLocale));
 
-// Create a truncated version of the responsibilities for the preview
-let previewText;
-let responsibilitesTextTooLong = false;
-if (responsibilities) {
-  previewText =
-    responsibilities.length > 150
-      ? responsibilities.substring(0, 150) + "..."
-      : responsibilities;
-
-    responsibilitesTextTooLong = responsibilities.length > 150;
-}
+// On mobile only a preview is shown, with a "Read more" toggle for long bios
+const PREVIEW_LENGTH = 150;
+const isTruncated = (responsibilities?.length ?? 0) > PREVIEW_LENGTH;
+const previewText = isTruncated
+  ? responsibilities.substring(0, PREVIEW_LENGTH) + "..."
+  : responsibilities;
 ---
 
 <article
@@ -22,7 +20,7 @@ if (responsibilities) {
     <div class="relative w-1/3 flex-shrink-0">
       <img
         src={photo}
-        alt={`Portrait of ${name}`}
+        alt={t("team.portraitAlt", { name })}
         class="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-300"
       />
       <div
@@ -49,6 +47,7 @@ if (responsibilities) {
 
   <!-- Mobile layout (hidden on desktop) -->
   <div
+    data-mobile-card
     class="md:hidden p-5 bg-gradient-to-br from-emerald-50 to-white dark:from-gray-800 dark:to-gray-900"
   >
     <header class="border-l-4 border-emerald-500 pl-3 mb-4">
@@ -99,12 +98,14 @@ if (responsibilities) {
 
       <!-- Only show the Read More button if the text is actually truncated -->
       {
-        responsibilitesTextTooLong && (
+        isTruncated && (
           <button
             class="text-xs text-emerald-600 dark:text-emerald-400 hover:underline read-more-btn"
             aria-expanded="false"
+            data-more={t("team.readMore")}
+            data-less={t("team.readLess")}
           >
-            Read more
+            {t("team.readMore")}
           </button>
         )
       }
@@ -114,43 +115,18 @@ if (responsibilities) {
 
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    const readMoreBtns = document.querySelectorAll(".read-more-btn");
-
-    readMoreBtns.forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        // Type assertion to ensure button is an HTMLElement
-        const target = e.currentTarget;
-        if (!(target instanceof HTMLElement)) return;
-
-        const button = target as HTMLButtonElement;
-
-        // Find the container and elements
-        const container = button.closest(".md\\:hidden");
-        if (!container) return;
-
-        const bioContent = container.querySelector(".bio-content");
-        if (!bioContent) return;
-
-        const bioPreview = bioContent.querySelector(".bio-preview");
-        const fullBio = bioContent.querySelector(".full-bio");
+    document.querySelectorAll<HTMLButtonElement>(".read-more-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        const card = button.closest("[data-mobile-card]");
+        const bioPreview = card?.querySelector(".bio-preview");
+        const fullBio = card?.querySelector(".full-bio");
         if (!bioPreview || !fullBio) return;
 
-        // Check if the button is expanded
-        const isExpanded = button.getAttribute("aria-expanded") === "true";
-
-        if (isExpanded) {
-          // If expanded, hide the full bio and show the preview
-          fullBio.classList.add("hidden");
-          bioPreview.classList.remove("hidden");
-          button.textContent = "Read more";
-          button.setAttribute("aria-expanded", "false");
-        } else {
-          // If not expanded, show the full bio and hide the preview
-          fullBio.classList.remove("hidden");
-          bioPreview.classList.add("hidden");
-          button.textContent = "Read less";
-          button.setAttribute("aria-expanded", "true");
-        }
+        const expand = button.getAttribute("aria-expanded") !== "true";
+        fullBio.classList.toggle("hidden", !expand);
+        bioPreview.classList.toggle("hidden", expand);
+        button.textContent = (expand ? button.dataset.less : button.dataset.more) ?? "";
+        button.setAttribute("aria-expanded", String(expand));
       });
     });
   });

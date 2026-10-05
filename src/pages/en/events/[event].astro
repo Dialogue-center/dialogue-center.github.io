@@ -1,0 +1,23 @@
+---
+import EventLayout from '@/layouts/EventLayout.astro';
+import Layout from '@/layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+import "@/styles/global.css";
+
+export async function getStaticPaths() {
+  const events = await getCollection('eventsEn');
+
+  return events.map((_event) => ({
+    params: { event: _event.id },
+    props: { _event },
+  }));
+}
+
+const { _event } = Astro.props;
+const { Content } = await render(_event);
+---
+<Layout>
+  <EventLayout {..._event.data}>
+    <Content />
+  </EventLayout>
+</Layout>

@@ -1,5 +1,9 @@
 ---
 import Link from "@/components/Link.astro";
+import { getLang, localizePath, useTranslations } from "@/i18n/utils";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
 ---
 
     <section class="flex flex-col items-center gap-6 mb-12 shadow-md mt-5 p-5 w-fit mx-auto rounded-2xl">
@@ -8,7 +12,7 @@ import Link from "@/components/Link.astro";
     <h2
       class="text-3xl font-semibold text-gray-700 dark:text-white md:text-4xl"
     >
-        Novinky
+        {t("news.heading")}
       <div
         class="mt-2 h-1 w-20 rounded-full bg-gradient-to-r from-blue-500 to-emerald-500"
       >
@@ -20,24 +24,24 @@ import Link from "@/components/Link.astro";
           <img
             class="w-20 h-20 rounded-lg object-cover shrink-0"
             src="https://storage.googleapis.com/dialogue-center/podcast-thumbnails/podcast-01.webp"
-            alt="Obálka podcastu"
+            alt={t("news.podcastCoverAlt")}
           />
           <div class="flex-1">
             <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
-              Nový podcast: Agenti Koexistencie – Epizóda 1
+              {t("news.podcastTitle")}
             </h3>
             <p class="text-sm text-gray-600 dark:text-gray-300 mt-1">
-                Rozhovor s holandským filozofom Bartom Brandsmom o tom ako porozumieť polarizácii
+                {t("news.podcastText")}
             </p>
             <Link
-              href="/podcasts"
-              text="Prehrať →"
+              href={localizePath("/podcasts", lang)}
+              text={t("news.play")}
             >
             </Link>
           </div>
         </div>
         <div class="px-4 pb-3 text-xs text-gray-500 dark:text-gray-400">
-          5. augusta 2025
+          {t("news.podcastDate")}
         </div>
       </article>
 
