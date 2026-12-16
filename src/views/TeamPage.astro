@@ -1,60 +1,120 @@
 ---
+import type { ImageMetadata } from "astro";
 import TeamMemberCard from "@/components/TeamMemberCard.astro";
 import Layout from "@/layouts/Layout.astro";
 import "@/styles/global.css";
 
 import { getLang, useTranslations } from "@/i18n/utils";
+import type { UIKey } from "@/i18n/ui";
 
 const t = useTranslations(getLang(Astro.currentLocale));
+
+// Portraits live in src/assets/team/<slug>.<ext>; a member without a photo
+// gets an initials placeholder, so adding the file is all that's needed.
+const photoFiles = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/team/*.{jpg,jpeg,png,webp}",
+  { eager: true },
+);
+const photoFor = (slug: string) =>
+  Object.entries(photoFiles).find(([path]) =>
+    path.replace(/^.*\/|\.\w+$/g, "") === slug,
+  )?.[1].default;
+
+interface Member {
+  slug: string;
+  name: string;
+  role?: string;
+  bio?: UIKey;
+  email?: string;
+  links?: { href: string; label: UIKey }[];
+}
+
+const sections: { heading: UIKey; members: Member[] }[] = [
+  {
+    heading: "team.section.director",
+    members: [{ slug: "barbora-mandzi", name: "Barbora Mandzi", bio: "team.bio.barbora" }],
+  },
+  {
+    heading: "team.section.board",
+    members: [
+      { slug: "sona-karika", name: "Soňa Papillon Karika", bio: "team.bio.sona" },
+      { slug: "antonia-jureckova", name: "Antónia Jurečková", bio: "team.bio.antonia" },
+      {
+        slug: "gabriel-karika",
+        name: "Gabriel Karika, st.",
+        bio: "team.bio.gabriel",
+        email: "gkarika0@gmail.com",
+      },
+      {
+        slug: "michaela-beran-sladkayova",
+        name: "Michaela Beran Sládkayová",
+        bio: "team.bio.michaelaSladkayova",
+        email: "michaela.sladkayova@gmail.com",
+      },
+      { slug: "linda-zuzcakova", name: "Linda Zuzčáková" },
+    ],
+  },
+  {
+    heading: "team.section.expert",
+    members: [
+      {
+        slug: "michaela-kovacik-hulukova",
+        name: "Michaela Kováčik Huľuková",
+        bio: "team.bio.michaelaHulukova",
+        email: "michaela.hulukova@gmail.com",
+      },
+      {
+        slug: "tomas-hudak",
+        name: "Tomáš Hudák",
+        bio: "team.bio.tomas",
+        email: "hudak.tomas@icloud.com",
+      },
+    ],
+  },
+  {
+    heading: "team.section.admin",
+    members: [
+      { slug: "lucia-helmeciova", name: "Lucia Helméciová", bio: "team.bio.lucia" },
+      { slug: "petra-luksova", name: "Petra Lukšová" },
+    ],
+  },
+  {
+    heading: "team.section.partners",
+    members: [
+      {
+        slug: "bart-brandsma",
+        name: "Bart Brandsma",
+        role: "Inside Polarisation",
+        bio: "team.bio.bart",
+        links: [
+          { href: "https://insidepolarisation.nl/", label: "team.link.bartWork" },
+          { href: "https://insidepolarisation.nl/bart-praktijkwerk/", label: "team.link.bartDc" },
+        ],
+      },
+    ],
+  },
+];
 ---
 <Layout title="Dialogue center">
-  <section class="team flex flex-col gap-15 mt-5 mb-5">
-    <TeamMemberCard
-      name="Michaela Kováčik Huľuková"
-      photo="https://storage.googleapis.com/dialogue-center/team-members/miska_h.jpg"
-      responsibilities={t("team.bio.miska")}
-      email="michaela.hulukova@gmail.com"
-    />
-    <TeamMemberCard
-      name="Gabriel Karika, st."
-      photo="https://storage.googleapis.com/dialogue-center/team-members/gabrielKarika.jpeg"
-      responsibilities={t("team.bio.gabriel")}
-      email="gkarika0@gmail.com"
-    />
-
-    <TeamMemberCard
-    name="Michaela Beran Sladkayová"
-    photo="https://storage.googleapis.com/dialogue-center/team-members/Sladkayov%C3%A1.jpeg"
-    responsibilities={t("team.bio.miska2")}
-    email="michaela.sladkayova@gmail.com"
-    />
-    <TeamMemberCard
-      name="Tomáš Hudák"
-      photo="https://storage.googleapis.com/dialogue-center/team-members/TomasHudak.jpeg"
-      responsibilities={t("team.bio.tomas")}
-      email="hudak.tomas@icloud.com"
-    />
-        <TeamMemberCard
-      name="Lucia Helmeciova"
-      photo="https://storage.googleapis.com/dialogue-center/team-members/LucHel.jpeg"
-      responsibilities={t("team.bio.lucka")}
-      email=""
-    />
-
-  </section>
-   <h2 class="text-4xl font-bold gap-15 mt-5 ml-130">{t("team.collaborators")}</h2>
-    <TeamMemberCard
-    name="Soňa Kariková"
-    photo="https://storage.googleapis.com/dialogue-center/team-members/sonicka.jpg"
-    responsibilities={t("team.bio.sonicka")}
-    email="person1@email.com"
-
-    />
- {/*  <TeamMemberCard
-    name="Bart Brandsma"
-    photo="https://storage.googleapis.com/dialogue-center/team-members/person2.jpg"
-    email="person2@email.com"
-  /> */}
+  <div class="team flex flex-col gap-10 mt-5 mb-5 px-4">
+    {
+      sections.map(({ heading, members }) => (
+        <section>
+          <h2 class="max-w-3xl mx-auto text-3xl md:text-4xl font-bold text-gray-800 dark:text-white">
+            {t(heading)}
+          </h2>
+          {members.map(({ slug, name, role, bio, email, links }) => (
+            <TeamMemberCard
+              name={name}
+              role={role}
+              photo={photoFor(slug)}
+              bio={bio && t(bio)}
+              email={email}
+              links={links?.map(({ href, label }) => ({ href, label: t(label) }))}
+            />
+          ))}
+        </section>
+      ))
+    }
+  </div>
 </Layout>
-
-
